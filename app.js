@@ -1,4 +1,13 @@
 'use strict';
+// Keep shared demo URLs clean without altering other parameters.
+try {
+  const cleanUrl = new URL(window.location.href);
+  if (cleanUrl.searchParams.getAll('source').includes('chatgpt.com')) {
+    cleanUrl.searchParams.delete('source', 'chatgpt.com');
+    window.history.replaceState(window.history.state, '', cleanUrl);
+  }
+} catch {}
+
 const OPTIONS=['Live captions','ASL interpreter','Written interview option','Flexible interview scheduling'];
 const JOBS=[
 {id:1,title:'IT Support Intern',company:'Cedarline Systems',initials:'CS',color:'#396b80',loc:'Hybrid',city:'Riverside, CA',pay:'$24–28/hr',type:'Internship',deadline:'Jan 22, 2027',support:[0,2,3],desc:'Help troubleshoot laptops, support internal networks, and document solutions for our help desk. Learn alongside a small IT team. Open to students studying IT, computer science, or related fields.'},
