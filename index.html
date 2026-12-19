@@ -1,5 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Student job explorer accessibility prototype"><title>AccessPath | Student job explorer</title><link rel="stylesheet" href="styles.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Student job explorer accessibility prototype"><title>AccessPath | Student job explorer</title><link rel="stylesheet" href="styles.css"><script>
+// Remove referral parameters from the visible demo URL, preserving other parameters.
+try {
+  const url = new URL(location.href);
+  let changed = false;
+  for (const key of ['source', 'utm_source']) {
+    if (url.searchParams.getAll(key).includes('chatgpt.com')) {
+      url.searchParams.delete(key, 'chatgpt.com');
+      changed = true;
+    }
+  }
+  if (changed) history.replaceState(history.state, '', url.href);
+} catch {}
+</script></head>
 <body><a class="skip" href="#main">Skip to jobs</a><header class="top"><a class="brand" href="#main"><span class="mark">ap.</span><span>AccessPath</span></a><nav aria-label="Student navigation"><button data-tab="explore" class="nav-btn active">Explore jobs</button><button data-tab="saved" class="nav-btn">Saved <span id="savedCount"></span></button><button data-tab="requests" class="nav-btn">My requests <span id="requestCount"></span></button></nav><span class="prototype">Prototype with made-up data</span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span><span id="themeText">Dark</span></button><span class="avatar" title="Fictional student Alex Rivera">AR</span></header>
 <main id="main"><div class="hero"><div class="intro"><div><div class="eyebrow"><span></span> Student career explorer</div><h1 id="pageTitle">Find work that works for you.</h1><p id="pageSubtitle">Explore opportunities and check interview access before applying.</p></div><button id="prefsBtn" class="outline">⚙ <span>Access preferences</span></button></div>
 <section class="feature" id="banner"><div class="feature-icon">✓</div><div><h2>Know before you apply</h2><p>See what employers have shared about interview accessibility. Ask about anything that's not listed.</p></div><span class="private">Private preferences</span></section></div>
